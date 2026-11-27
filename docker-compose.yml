@@ -1,0 +1,31 @@
+# docker compose up --build  →  http://localhost:3200
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: helpdesk
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk -d helpdesk"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://helpdesk:helpdesk@db:5432/helpdesk
+      # troque em produção; com valor fixo as sessões sobrevivem a reinícios
+      HELPDESK_SECRET: troque-este-segredo
+      # false = sem dados demonstrativos nem contas de demonstração na tela de login
+      HELPDESK_DEMO: "true"
+    ports:
+      - "3200:3200"
+
+volumes:
+  pgdata:

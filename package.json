@@ -1,0 +1,16 @@
+{
+  "name": "helpdesk-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Central de serviços de TI: chamados, filas, SLA, escalonamento, base de conhecimento e indicadores.",
+  "scripts": {
+    "setup": "npm ci --prefix server && npm ci --prefix web",
+    "build": "npm run build --prefix web",
+    "start": "npm start --prefix server",
+    "dev:api": "npm run dev --prefix server",
+    "dev:web": "npm run dev --prefix web",
+    "test": "npm test --prefix server",
+    "seed": "npm run seed --prefix server"
+  },
+  "license": "MIT"
+}
