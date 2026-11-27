@@ -113,6 +113,9 @@ npm run build      # compila o React
 npm start          # API + front-end em http://localhost:3200 (banco PGlite em memória)
 ```
 
+No Windows, depois do `setup` e do `build`, basta dar dois cliques em `iniciar_helpdesk.bat`: ele sobe o sistema
+com os dados salvos em `server/data` e abre o navegador.
+
 Para guardar os dados entre execuções, defina `HELPDESK_DATA=./server/data`. Para usar um PostgreSQL existente,
 defina `DATABASE_URL=postgres://usuario:senha@host:5432/banco`.
 
