@@ -1,11 +1,14 @@
 # HelpDesk Enterprise — Gestão de chamados e serviços de TI
 
 [![Testes](https://github.com/yanpablo-dev/helpdesk-enterprise/actions/workflows/testes.yml/badge.svg)](https://github.com/yanpablo-dev/helpdesk-enterprise/actions/workflows/testes.yml)
+[![Demo online](https://img.shields.io/badge/demo-online-46E3B7?logo=render&logoColor=white)](https://helpdesk-enterprise-demo.onrender.com)
 ![Node.js](https://img.shields.io/badge/Node.js-20%20%7C%2022-339933?logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+
+> 🚀 **Demonstração online:** **https://helpdesk-enterprise-demo.onrender.com** — escolha um dos perfis de demonstração na tela de login (senha `demo1234`). Os dados são fictícios e voltam ao estado inicial a cada reinício. No plano gratuito do Render, o primeiro acesso depois de um tempo parado pode levar até 1 minuto.
 
 Simulação de uma **central de serviços corporativa (Service Desk)** no estilo ITSM: abertura e atendimento de chamados,
 filas por equipe, prioridade pela matriz impacto × urgência, **SLA com alertas de vencimento e escalonamento automático**,
