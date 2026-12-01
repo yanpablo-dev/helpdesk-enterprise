@@ -15,7 +15,7 @@ if (DEMO) {
   if (r.seeded) console.log(`Dados demonstrativos criados: ${r.tickets} chamados, ${r.users} usuários, ${r.articles} artigos.`);
 }
 
-const app = createApp(db, { demo: DEMO });
+const app = createApp(db, { demo: DEMO, online: process.env.HELPDESK_DEMO_ONLINE === '1' });
 const server = app.listen(PORT, HOST, () => {
   console.log(`HelpDesk Enterprise em http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT} (banco: ${db.engine})`);
 });

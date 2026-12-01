@@ -23,7 +23,7 @@ const MAX_FILE = 5 * 1024 * 1024;
 
 const normalize = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export function createApp(db, { demo = true } = {}) {
+export function createApp(db, { demo = true, online = false } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '200kb' }));
@@ -41,6 +41,16 @@ export function createApp(db, { demo = true } = {}) {
   const staff = requireRole('tecnico', 'admin');
   const admin = requireRole('admin');
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_FILE, files: 5 } });
+
+  // demonstração pública na internet: contas e anexos ficam somente leitura
+  if (online) {
+    api.use((req, res, next) => {
+      if (req.method !== 'GET' && (/^\/users(\/|$)/.test(req.path) || /\/attachments$/.test(req.path))) {
+        return res.status(403).json({ error: 'Na demonstração online esta operação está desativada.' });
+      }
+      next();
+    });
+  }
 
   // ------------------------------------------------------------ público
   api.get('/health', async (req, res) => {
