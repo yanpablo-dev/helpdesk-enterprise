@@ -1,0 +1,16 @@
+# Demonstração online no Render (plano gratuito): https://render.com
+# Usa o PostgreSQL embutido (PGlite) em memória: os dados fictícios são recriados a cada partida.
+services:
+  - type: web
+    name: helpdesk-enterprise-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: HELPDESK_DEMO
+        value: "true"
+      - key: HELPDESK_DEMO_ONLINE
+        value: "1"
+      - key: HELPDESK_SECRET
+        generateValue: true
